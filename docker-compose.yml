@@ -21,7 +21,7 @@ services:
     stop_grace_period: 30s
 
   user-auth-service:
-    build: { context: ./services/auth-service }
+    build: { context: ./src/services/auth-service }
     environment:
       DATABASE_URL: postgresql+psycopg2://auth_user:${AUTH_DB_PASSWORD}@auth-db:5432/auth_db
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (at least 32 characters)}
@@ -61,9 +61,9 @@ services:
     stop_grace_period: 30s
 
   product-service:
-    build: { context: ./services/product-service }
+    build: { context: ./src/services/product-service }
     volumes:
-      - ./services/product-service:/app
+      - ./src/services/product-service:/app
     environment:
       DATABASE_URL: postgresql+psycopg2://product_user:${PRODUCT_DB_PASSWORD}@product-db:5432/product_db
       REDIS_URL: redis://redis:6379/0
@@ -102,7 +102,7 @@ services:
     stop_grace_period: 30s
 
   payment-service:
-    build: { context: ./services/payment-service }
+    build: { context: ./src/services/payment-service }
     environment:
       PORT: "8003"
       DATABASE_URL: postgresql+psycopg2://payment_user:${PAYMENT_DB_PASSWORD}@payment-db:5432/payment_db
@@ -144,9 +144,9 @@ services:
     stop_grace_period: 30s
 
   order-service:
-    build: { context: ./services/order-service }
+    build: { context: ./src/services/order-service }
     volumes:
-      - ./services/order-service:/app
+      - ./src/services/order-service:/app
     environment:
       PORT: "8004"
       DATABASE_URL: postgresql+psycopg2://order_user:${ORDER_DB_PASSWORD}@order-db:5432/order_db
@@ -190,9 +190,9 @@ services:
     stop_grace_period: 30s
 
   cart-service:
-    build: { context: ./services/cart-service }
+    build: { context: ./src/services/cart-service }
     volumes:
-      - ./services/cart-service:/app
+      - ./src/services/cart-service:/app
     environment:
       DATABASE_URL: postgresql+psycopg2://cart_user:${CART_DB_PASSWORD}@cart-db:5432/cart_db
       PRODUCT_SERVICE_URL: http://product-service:8002
@@ -233,9 +233,9 @@ services:
     stop_grace_period: 30s
 
   api-gateway:
-    build: { context: ./services/api-gateway }
+    build: { context: ./src/services/api-gateway }
     volumes:
-      - ./services/api-gateway:/app
+      - ./src/services/api-gateway:/app
       - ./doc:/doc:ro
     environment:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (at least 32 characters)}

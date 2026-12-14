@@ -65,17 +65,17 @@ jobs:
       matrix:
         service:
           - name: api-gateway
-            dir: services/api-gateway
+            dir: src/services/api-gateway
           - name: user-auth-service
-            dir: services/auth-service
+            dir: src/services/auth-service
           - name: product-service
-            dir: services/product-service
+            dir: src/services/product-service
           - name: order-service
-            dir: services/order-service
+            dir: src/services/order-service
           - name: payment-service
-            dir: services/payment-service
+            dir: src/services/payment-service
           - name: cart-service
-            dir: services/cart-service
+            dir: src/services/cart-service
 
     steps:
       - name: Checkout Repository
